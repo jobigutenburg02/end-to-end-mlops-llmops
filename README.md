@@ -51,6 +51,14 @@ flowchart TD
 
 ![MLflow Experiment Tracking](screenshots/mlflow-experiments.png)
 
+### Model Evaluation — Confusion Matrices
+
+![Confusion Matrix 1](screenshots/confusion-matrix-1.png)
+
+![Confusion Matrix 2](screenshots/confusion-matrix-2.png)
+
+![Confusion Matrix 3](screenshots/confusion-matrix-3.png)
+
 ## End-to-End Workflow
 
 1. **Track:** Train and compare credit-risk models with MLflow.
