@@ -23,6 +23,77 @@ The project also implements an LLM-powered customer communication assistant, Sah
 
 Python · MLflow · Scikit-learn · REST API · Machine Learning · LLMOps · Prompt Engineering · Model Monitoring · Git
 
+
+## Architecture
+
+The workshop follows a complete model lifecycle, from experiment tracking to serving, monitoring, and response.
+
+```mermaid
+flowchart TD
+    A["Synthetic loan data"] --> B["Model training & experiments"]
+    B --> C["MLflow Tracking"]
+    C --> D["Model Registry"]
+    D --> E["Champion model alias"]
+    E --> F["Loan decision API"]
+    G["Normal / Diwali traffic"] --> F
+    F --> H["Predictions & monitoring"]
+    H --> I["Data drift analysis (PSI)"]
+    I --> J["Challenger evaluation"]
+    J --> K["Promote or rollback"]
+    L["Prompt versions"] --> M["Sahayak assistant"]
+    M --> N["LLMOps quality evaluation"]
+    N --> O["Quality gate"]
+```
+
+## End-to-End Workflow
+
+1. **Track:** Train and compare credit-risk models with MLflow.
+2. **Register:** Register a selected model and assign the `@champion` alias.
+3. **Serve:** Expose loan decisions through an API and simulate application traffic.
+4. **Monitor:** Compare normal and simulated Diwali traffic, inspect drift, and evaluate a challenger before promotion or rollback.
+5. **Evaluate prompts:** Run Sahayak prompt versions through automated response-quality checks before promotion.
+
+## Implementation Highlights
+
+- Experiment tracking and model registration with MLflow.
+- Model serving through a Python REST API.
+- Population Stability Index (PSI) for monitoring changes in incoming data.
+- Model lifecycle exercises covering challenger evaluation, promotion, and rollback.
+- Prompt versioning and automated checks for response explanations, unsupported approval promises, sensitive identifier leakage, response length, and next-step guidance.
+
+## Example LLMOps Evaluation
+
+In one workshop evaluation run, prompt versions **v2** and **v3** were tested against 12 synthetic applicant scenarios. Both versions passed the five configured quality checks in that run, and v3 was promoted to the production prompt alias.
+
+This is an example result from the workshop exercise, not a claim of production-grade model or assistant performance.
+
+## Repository Structure
+
+```text
+.
+├── data/              # Synthetic data generation and workshop datasets
+├── prompts/           # Sahayak prompt versions
+├── src/               # Shared utilities, credit model, and LLM client
+├── lab1_track.py      # Experiment tracking
+├── lab2_register.py  # Model registration
+├── lab3_serve.py     # Loan decision API
+├── lab3_traffic.py   # Traffic simulation
+├── lab4_monitor.py   # Drift monitoring
+├── lab4_respond.py   # Model response actions
+├── lab5_llmops.py    # Prompt evaluation workflow
+├── mission_control.py
+├── my_application.py
+├── requirements.txt
+└── README.md
+```
+
+## Scope and Limitations
+
+- SutlejPay, its applicants, and the workshop datasets are fictional and synthetic.
+- This repository is an educational workshop project, not a real lending or credit-scoring service.
+- The default LLM provider is `mock`, so Lab 5 can run without an API key. Real LLM providers are optional.
+- Results depend on the synthetic data, configuration, and environment used for each run.
+
 ---
 
 ## Setup (before the workshop, about 10 minutes)
