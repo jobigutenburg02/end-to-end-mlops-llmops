@@ -45,6 +45,12 @@ flowchart TD
     N --> O["Quality gate"]
 ```
 
+## Project Screenshots
+
+### MLflow Experiment Tracking
+
+![MLflow Experiment Tracking](screenshots/mlflow-experiments.png)
+
 ## End-to-End Workflow
 
 1. **Track:** Train and compare credit-risk models with MLflow.
