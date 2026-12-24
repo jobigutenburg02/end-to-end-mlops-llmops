@@ -53,11 +53,21 @@ flowchart TD
 
 ### Model Evaluation — Confusion Matrices
 
+The following confusion matrices were generated during model evaluation.
+
 ![Confusion Matrix 1](screenshots/confusion-matrix-1.png)
 
 ![Confusion Matrix 2](screenshots/confusion-matrix-2.png)
 
 ![Confusion Matrix 3](screenshots/confusion-matrix-3.png)
+
+### Model Monitoring — Drift Detection
+
+The monitoring pipeline evaluated 400 loan decisions and detected significant drift in `loan_purpose` (PSI 0.707). The `occupation` feature was flagged for watch (PSI 0.142), while the remaining listed features were stable.
+
+This demonstrates how the pipeline identifies changes in applicant data that may warrant investigation.
+
+[View the monitoring report](screenshots/monitoring-report.html)
 
 ## End-to-End Workflow
 
