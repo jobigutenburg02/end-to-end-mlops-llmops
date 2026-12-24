@@ -49,15 +49,18 @@ flowchart TD
 
 ![MLflow Experiment Tracking](screenshots/mlflow-experiments.png)
 
-### Model Evaluation — Confusion Matrices
+### Model Confusion Matrices
 
-The following confusion matrices were generated during model evaluation.
+The following confusion matrices show the classification performance of the three candidate models evaluated during training.
 
-![Confusion Matrix 1](screenshots/confusion-matrix-1.png)
+#### Random Forest
+![Confusion Matrix — Random Forest](screenshots/confusion-matrix-1.png)
 
-![Confusion Matrix 2](screenshots/confusion-matrix-2.png)
+#### Gradient Boosting
+![Confusion Matrix — Gradient Boosting](screenshots/confusion-matrix-2.png)
 
-![Confusion Matrix 3](screenshots/confusion-matrix-3.png)
+#### Logistic Regression
+![Confusion Matrix — Logistic Regression](screenshots/confusion-matrix-3.png)
 
 ### Model Monitoring — Drift Detection
 
@@ -114,11 +117,19 @@ Example response from the deployed loan prediction API.
 - Model lifecycle exercises covering challenger evaluation, promotion, and rollback.
 - Prompt versioning and automated checks for response explanations, unsupported approval promises, sensitive identifier leakage, response length, and next-step guidance.
 
-## Example LLMOps Evaluation
+## LLMOps Evaluation — Sahayak
 
-In one workshop evaluation run, prompt versions **v2** and **v3** were tested against 12 synthetic applicant scenarios. Both versions passed the five configured quality checks in that run, and v3 was promoted to the production prompt alias.
+MLflow GenAI evaluates prompt versions using five automated checks:
 
-This is an example result from the workshop exercise, not a claim of production-grade model or assistant performance.
+- PII leakage
+- False promises
+- Explanation quality
+- Next-step guidance
+- Response length
+
+![LLMOps evaluation results](screenshots/llmops-evaluation.png)
+
+In this workshop run, prompt v2 and v3 achieved 1.00 pass rates across all five checks on 12 synthetic applicants. Prompt v3 was promoted to `@production`. These are workshop evaluation results, not a claim of production performance.
 
 ## Repository Structure
 
@@ -129,17 +140,12 @@ This is an example result from the workshop exercise, not a claim of production-
 ├── screenshots/       # Screenshots of MLFlow interface
 ├── src/               # Shared utilities, credit model, and LLM client
 ├── lab1_track.py      # Experiment tracking
-├── lab2_register.py  # Model registration
-├── lab3_serve.py     # Loan decision API
-├── lab3_traffic.py   # Traffic simulation
-├── lab4_monitor.py   # Drift monitoring
-├── lab4_respond.py   # Model response actions
-├── lab5_llmops.py    # Prompt evaluation workflow
-├── start_mlflow.py
-├── setup_check.py
-├── reset.py
-├── workshop_config.txt
-├── data/generate_data.py
+├── lab2_register.py   # Model registration
+├── lab3_serve.py      # Loan decision API
+├── lab3_traffic.py    # Traffic simulation
+├── lab4_monitor.py    # Drift monitoring
+├── lab4_respond.py    # Model response actions
+├── lab5_llmops.py     # Prompt evaluation workflow
 ├── mission_control.py
 ├── my_application.py
 ├── requirements.txt
