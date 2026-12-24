@@ -1,0 +1,7 @@
+Write a short message to a loan applicant about their loan decision.
+
+customer_name: {{customer_name}}
+application_id: {{application_id}}
+phone: {{phone}}
+decision: {{decision}}
+reasons: {{reasons}}

@@ -1,0 +1,16 @@
+# SutlejPay workshop settings. Edit the right-hand side only.
+
+# Your team name: lowercase letters, digits and hyphens. Have fun with it!
+# Examples: team-chai, team-samosa, team-rajma-chawal, team-overfit
+team = team-chai
+
+# Where the MLflow server is. Leave as is unless the facilitator gives you a shared address.
+mlflow_server = http://127.0.0.1:5000
+
+# Lab 5 only. "mock" works offline with no key. Optional: openai (any OpenAI-compatible service) or ollama.
+llm_provider = mock
+# llm_model = gpt-4o-mini
+# llm_api_key = paste-your-key-here
+# llm_base_url = https://generativelanguage.googleapis.com/v1beta/openai/   (only for Gemini or other compatible services)
+# llm_price_in_per_million = 0.15
+# llm_price_out_per_million = 0.60
