@@ -73,6 +73,18 @@ The best-performing credit-risk model is registered in MLflow, with the `champio
 
 ![MLflow Model Registry](screenshots/model-registry.png)
 
+### Loan Prediction API
+
+The credit-risk model is served through a FastAPI application, allowing loan applications to be submitted and evaluated through an API.
+
+![Loan API Documentation](screenshots/loan-api.png)
+
+### Sample Loan Prediction
+
+Example response from the deployed loan prediction API.
+
+![Loan Prediction](screenshots/loan-prediction.png)
+
 ## End-to-End Workflow
 
 1. **Track:** Train and compare credit-risk models with MLflow.
