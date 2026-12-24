@@ -126,6 +126,7 @@ This is an example result from the workshop exercise, not a claim of production-
 .
 ├── data/              # Synthetic data generation and workshop datasets
 ├── prompts/           # Sahayak prompt versions
+├── screenshots/       # Screenshots of MLFlow interface
 ├── src/               # Shared utilities, credit model, and LLM client
 ├── lab1_track.py      # Experiment tracking
 ├── lab2_register.py  # Model registration
@@ -134,6 +135,11 @@ This is an example result from the workshop exercise, not a claim of production-
 ├── lab4_monitor.py   # Drift monitoring
 ├── lab4_respond.py   # Model response actions
 ├── lab5_llmops.py    # Prompt evaluation workflow
+├── start_mlflow.py
+├── setup_check.py
+├── reset.py
+├── workshop_config.txt
+├── data/generate_data.py
 ├── mission_control.py
 ├── my_application.py
 ├── requirements.txt
