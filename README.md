@@ -61,11 +61,24 @@ The following confusion matrices were generated during model evaluation.
 
 ### Model Monitoring — Drift Detection
 
-The monitoring pipeline evaluated 400 loan decisions and detected significant drift in `loan_purpose` (PSI 0.707). The `occupation` feature was flagged for watch (PSI 0.142), while the remaining listed features were stable.
+The monitoring pipeline evaluated **400 loan decisions** and detected significant drift in `loan_purpose` (PSI 0.707).
 
-This demonstrates how the pipeline identifies changes in applicant data that may warrant investigation.
+| Feature | PSI | Status |
+|---|---:|---|
+| loan_purpose | 0.707 | DRIFTED |
+| occupation | 0.142 | WATCH |
+| cibil_score | 0.075 | STABLE |
+| loan_amount | 0.053 | STABLE |
+| age | 0.041 | STABLE |
+| existing_emi | 0.023 | STABLE |
+| city | 0.018 | STABLE |
+| tenure_months | 0.005 | STABLE |
+| monthly_income | 0.005 | STABLE |
+| missed_emis_2y | 0.002 | STABLE |
 
-[View the monitoring report](screenshots/monitoring-report.html)
+**Key finding:** `loan_purpose` has significant distribution drift and requires investigation.
+
+This demonstrates how the pipeline monitors changes in applicant data and raises alerts when drift is detected.
 
 ### MLflow Model Registry
 
