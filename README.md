@@ -135,9 +135,13 @@ In this workshop run, prompt v2 and v3 achieved 1.00 pass rates across all five 
 
 ```text
 .
-├── data/              # Synthetic data generation and workshop datasets
-├── prompts/           # Sahayak prompt versions
-├── screenshots/       # Screenshots of MLFlow interface
+├── data/
+│   └── generate_data.py
+├── prompts/
+│   ├── v1.txt
+│   ├── v2.txt
+│   └── v3.txt
+├── screenshots/       # Project screenshots and monitoring report
 ├── src/               # Shared utilities, credit model, and LLM client
 ├── lab1_track.py      # Experiment tracking
 ├── lab2_register.py   # Model registration
@@ -146,6 +150,10 @@ In this workshop run, prompt v2 and v3 achieved 1.00 pass rates across all five 
 ├── lab4_monitor.py    # Drift monitoring
 ├── lab4_respond.py    # Model response actions
 ├── lab5_llmops.py     # Prompt evaluation workflow
+├── start_mlflow.py
+├── setup_check.py
+├── reset.py
+├── workshop_config.txt
 ├── mission_control.py
 ├── my_application.py
 ├── requirements.txt
@@ -193,7 +201,7 @@ Activate the virtual environment in every window. Check you are ready: `python s
 | 1 · Track | `python lab1_track.py` | Exercise 1: un-comment "padosi ka model" and run again |
 | 2 · Register | `python lab2_register.py` | Exercise 2: add a `reviewed_by` tag in the MLflow UI |
 | 3 · Deploy | window 2: `python lab3_serve.py`, then `python lab3_traffic.py normal` | Exercise 3: edit and run `python my_application.py` |
-| 4 · Monitor & fix | `python lab4_monitor.py` → `python lab3_traffic.py diwali` → `python lab4_monitor.py --last 400` → `python lab4_respond.py retrain` → `promote` → `rollback` | Exercise 4: guess the drift before you look; time your rollback |
+| 4 · Monitor & fix | `python lab4_monitor.py` → `python lab3_traffic.py diwali` → `python lab4_monitor.py --last 400` → `python lab4_respond.py retrain` → `python lab4_respond.py promote` → `python lab4_respond.py rollback` | Exercise 4: guess the drift before you look; time your rollback |
 | 5 · LLMOps | `python lab5_llmops.py`, then `python lab5_llmops.py --v3` | Exercise 6: make `prompts/v3.txt` Hinglish, then play villain |
 
 In the MLflow UI, click **Model training** (top left) for Labs 1–4 and **GenAI** for Lab 5.
