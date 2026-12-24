@@ -152,10 +152,15 @@ This is an example result from the workshop exercise, not a claim of production-
 ## Setup (before the workshop, about 10 minutes)
 
 ```bash
+git clone https://github.com/jobigutenburg02/end-to-end-mlops-llmops.git
+cd end-to-end-mlops-llmops
+
 python -m venv .venv
 # Windows: .venv\Scripts\activate        Mac/Linux: source .venv/bin/activate
+
 pip install -r requirements.txt
 python data/generate_data.py
+python setup_check.py
 ```
 Open `workshop_config.txt` and choose a team name (e.g. `team = team-samosa`).
 
