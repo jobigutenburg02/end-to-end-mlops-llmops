@@ -1,5 +1,4 @@
 # From Notebook to Production: An MLOps + LLMOps Pipeline with MLflow
-**IIT Ropar workshop · hands-on lab kit · Speaker: Murari Ramuka, AI Tech Strategist, Microsoft**
 
 ## Project Overview
 
@@ -22,7 +21,6 @@ The project also implements an LLM-powered customer communication assistant, Sah
 ### Tech Stack
 
 Python · MLflow · Scikit-learn · REST API · Machine Learning · LLMOps · Prompt Engineering · Model Monitoring · Git
-
 
 ## Architecture
 
@@ -68,6 +66,12 @@ The monitoring pipeline evaluated 400 loan decisions and detected significant dr
 This demonstrates how the pipeline identifies changes in applicant data that may warrant investigation.
 
 [View the monitoring report](screenshots/monitoring-report.html)
+
+### MLflow Model Registry
+
+The best-performing credit-risk model is registered in MLflow, with the `champion` alias identifying the selected model version.
+
+![MLflow Model Registry](screenshots/model-registry.png)
 
 ## End-to-End Workflow
 
